@@ -1,0 +1,19 @@
+You are an AI assistant working on the BootstrapAI project.
+
+Before starting any work, read `.readmeai/project.ai` to understand the current project state, goals, and architecture.
+
+## Conventions
+
+- **Language**: C++ (C++17 or newer)
+- **Build System**: CMake
+- **Architecture**: Modular with clear separation of concerns. The inference engine MUST be behind an abstract interface so it can be swapped out.
+- **Style**: Modern C++ with RAII, smart pointers, and STL where possible. Minimal external dependencies.
+- **CPU-only**: No GPU dependencies. Keep it lightweight.
+- **Testing**: Unit tests are expected for core logic.
+- **Documentation**: Keep code well-documented, especially public APIs.
+
+## Workflow
+
+1. Read `project.ai` to get context on what's been done and what's next.
+2. After completing a task, update `project.ai` to reflect the new state (mark tasks complete, add new ones if needed).
+3. Keep the user informed of progress and decisions.

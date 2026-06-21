@@ -1,0 +1,62 @@
+# BootstrapAI
+
+## Description
+A lightweight, CPU-only C++ application that helps novice users download and configure local AI systems on their machine. The initial inference engine is `ligguf`, but the architecture is designed with an abstraction layer so the inference backend can be swapped without affecting the rest of the application.
+
+##purpose
+This acts as a bootstrapper for more complex tasks and is meant to be a helper application for other programs like AskTux. it is designed to be used by inexperienced linux users, therefore the interfasce must be minimal and simple to navigate with clear instructions on the next steps.
+It is AI based to help guide users that may otherwise struggle
+
+## Tech Stack
+- **Language**: C++ (C++17)
+- **Build System**: CMake
+- **Inference Engine**: ligguf (lightweight, CPU-only — swappable via interface)
+- **Dependencies**: Minimal. HTTP client for downloads (e.g., libcurl or similar lightweight option).
+- **Platform**: Linux (extensible to other platforms later)
+
+## Architecture
+
+```
+BootstrapAI/
+├── src/
+│   ├── main.cpp                  # Entry point
+│   ├── app/                      # Application core logic
+│   ├── inference/                # Inference engine abstraction + ligguf implementation
+│   │   ├── IInferenceEngine.h    # Abstract interface
+│   │   └── LiggufEngine.h/cpp    # ligguf implementation
+│   ├── ui/                       # User interface (CLI-based)
+│   ├── config/                   # Configuration management
+│   └── download/                 # Model downloading & management
+├── include/                      # Public headers
+├── tests/                        # Unit tests
+└── CMakeLists.txt                # Build configuration
+```
+
+### Key Design Decisions
+- **Inference Abstraction**: `IInferenceEngine` interface class ensures ligguf can be swapped for another engine later.
+- **CPU-only**: No CUDA/ROCm dependencies. Keeps it small and accessible.
+- **CLI-first**: Simple terminal UI for novice users. Can be extended with TUI later.
+
+## Tasks
+
+### Completed
+- [x] Project scaffold initialized
+
+### Completed
+- [x] Create CMake build system
+- [x] Set up project directory structure
+- [x] Implement `IInferenceEngine` interface
+- [x] Implement `LiggufEngine` (stub)
+- [x] Implement configuration manager
+- [x] Implement download manager (libcurl)
+- [x] Implement CLI UI
+- [x] Wire up application flow
+- [x] Write unit tests (Google Test)
+- [x] Create README with setup instructions
+
+### In Progress
+- [ ] Install dependencies and verify build compiles
+- [ ] Implement actual ligguf inference (model loading, token generation)
+- [ ] Add model listing from Hugging Face API
+- [ ] Add model download progress bar polish
+- [ ] Add model auto-detection and recommendation
